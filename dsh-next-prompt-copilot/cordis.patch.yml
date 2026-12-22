@@ -1,0 +1,36 @@
+# ============================================================================
+# dsh-next-prompt-copilot —— DSH bundle patch（插件自带的挂载声明）
+# ----------------------------------------------------------------------------
+# 装进 profile 后，只要 profile 的 package.json 里 dsh.profile.bundles 列出了
+# 本包名，下面这条 insert 就会把插件挂上，不需要手改 profile 自己的 patch。
+#
+# 本地开发安装：
+#   dsh plugin --profile desktop add link:<本目录绝对路径>
+# 装完需要重启 DSH（bundle 层在启动时组装）。
+#
+# 这里的 config 只是种子默认值；设置页或 /api/next-prompt/config 的修改会持久化到
+# <DSH_HOME>/next-prompt-copilot/config.json，重启后覆盖这里的值。
+# ============================================================================
+
+- insert:
+    - id: next-prompt-copilot
+      name: dsh-next-prompt-copilot
+      config:
+        # 总开关
+        enabled: true
+        # 每轮助手回复结束后自动生成草稿并填入输入框（输入框非空时只提示，不覆盖）
+        autoDraft: true
+        # 给草稿模型的额外风格要求，例如「更简短，尽量不超过 60 字」
+        style: ''
+        # 自动草稿只对最近这段时间内结束的轮次生效（毫秒），避免打开旧会话就调用模型
+        autoFreshMs: 900000
+        # 上下文摘要最大字符数
+        maxChars: 6000
+        # 「写下一步」草稿最大字符数
+        maxDraftChars: 400
+        # 「专业提示词」最大字符数（结构化：角色/目标/背景/输入/约束/输出格式/验收标准）
+        maxProChars: 1800
+        # 「提示词模板」最大字符数（带 {{变量}} 与变量说明）
+        maxTemplateChars: 2600
+        # 连续无新分片的最大等待（毫秒），无分片看门狗
+        timeoutMs: 45000

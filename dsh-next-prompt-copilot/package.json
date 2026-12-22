@@ -1,0 +1,48 @@
+{
+  "name": "dsh-next-prompt-copilot",
+  "version": "0.5.1",
+  "description": "下一步副驾 · 结合对话协作起草，管理个人提示词、变量、分类和收藏，支持批量导入与导出。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "prompt",
+    "copilot",
+    "prompt-engineering"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0",
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node scripts/test-core.mjs && node scripts/test-server.mjs && node scripts/test-client.mjs && node scripts/test-live-cases.mjs && node scripts/test-library.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-plugins"
+      ]
+    }
+  }
+}
